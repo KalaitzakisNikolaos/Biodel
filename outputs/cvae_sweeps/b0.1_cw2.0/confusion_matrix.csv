@@ -1,0 +1,6 @@
+,pred_Basal-like,pred_HER2-enriched,pred_Luminal A,pred_Luminal B,pred_Normal-like
+true_Basal-like,19,0,0,0,0
+true_HER2-enriched,0,6,0,4,4
+true_Luminal A,0,0,34,8,1
+true_Luminal B,0,5,1,37,0
+true_Normal-like,0,0,1,0,22

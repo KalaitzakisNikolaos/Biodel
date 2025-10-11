@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Overview - BRCA PAM50</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Project Overview</h1>
+            <p class="subtitle">BRCA PAM50 Subtype Classification</p>
+            <p><a href="index.html">← Back to Home</a></p>
+        </header>
+
+        <section>
+            <h2>Research Question</h2>
+            <p>Can we build robust, interpretable machine learning models to classify PAM50 breast cancer subtypes from RNA-Seq expression data, and validate them across independent external cohorts?</p>
+        </section>
+
+        <section>
+            <h2>Approach</h2>
+            <h3>1. Interpretable Baseline</h3>
+            <div class="metric-card">
+                <h4>Elastic Net on Hallmark Pathways</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Features:</strong> MSigDB Hallmark gene sets (50 pathways) via ssGSEA</li>
+                    <li><strong>Model:</strong> Elastic Net logistic regression (SAGA solver, balanced class weights)</li>
+                    <li><strong>Advantages:</strong> Interpretable coefficients, pathway-level reasoning, robust to missing genes</li>
+                    <li><strong>Training data:</strong> TCGA BRCA (n=1,222 after filtering)</li>
+                </ul>
+            </div>
+
+            <h3>2. Deep Latent Model</h3>
+            <div class="metric-card">
+                <h4>Conditional Variational Autoencoder (CVAE)</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Architecture:</strong> Encoder → latent space (z) → Decoder + Classifier head</li>
+                    <li><strong>Features:</strong> Hallmark pathway enrichment scores (ssGSEA or mean-z normalized)</li>
+                    <li><strong>Best config:</strong> Beta=0.2, class_weight=1.0, latent_dim=16</li>
+                    <li><strong>Training:</strong> Sweeps with early stopping, calibration option available</li>
+                </ul>
+            </div>
+
+            <h3>3. External Validation</h3>
+            <p>Both models evaluated on two independent cohorts:</p>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>GSE96058</h4>
+                    <p><span class="badge">3,409 samples</span></p>
+                    <p style="margin-top: 10px;">GEO microarray expression matrix</p>
+                    <p style="color: #6b7280; font-size: 0.9em;">Converted from GPL570 platform; gene symbols uppercased and aligned</p>
+                </div>
+                <div class="link-card">
+                    <h4>METABRIC</h4>
+                    <p><span class="badge">1,980 samples</span></p>
+                    <p style="margin-top: 10px;">cBioPortal Illumina microarray</p>
+                    <p style="color: #6b7280; font-size: 0.9em;">Converted from genes×samples to samples×genes format</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Key Innovations</h2>
+            <ul style="margin-left: 30px;">
+                <li><strong>Alias-based feature alignment:</strong> Handles pathway name variants (e.g., TNF-alpha vs TNFA) across cohorts</li>
+                <li><strong>Dual pathway methods:</strong> ssGSEA (ranked enrichment) and mean-z (normalized aggregation) for robustness</li>
+                <li><strong>Diagnostic artifacts:</strong> Debug alignment logs, raw pathway matrices, variance checks</li>
+                <li><strong>Automated reporting:</strong> HTML reports with distributions, confidence KDEs, entropy histograms, top-5 samples</li>
+                <li><strong>Calibration-ready:</strong> Temperature scaling infrastructure for probability calibration when labels available</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Project Structure</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Data</strong></td>
+                        <td>TCGA processed, external cohorts, MSigDB GMT</td>
+                        <td><code>data/</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Models</strong></td>
+                        <td>Elastic Net, CVAE sweeps, best checkpoints</td>
+                        <td><code>outputs/</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scripts</strong></td>
+                        <td>Training, evaluation, external inference, reporting</td>
+                        <td><code>scripts/</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reports</strong></td>
+                        <td>HTML reports, figures, distributions CSVs</td>
+                        <td><code>reports/</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Workflow Summary</h2>
+            <ol style="margin-left: 30px;">
+                <li><strong>TCGA preprocessing:</strong> Filter samples, normalize, compute pathway enrichment</li>
+                <li><strong>Model training:</strong> Elastic Net baseline + CVAE sweeps with validation-based selection</li>
+                <li><strong>External preparation:</strong> Download cohorts, convert formats, align features</li>
+                <li><strong>External inference:</strong> Apply models with ssGSEA/mean-z pathway computation</li>
+                <li><strong>Report generation:</strong> Build interactive HTML with figures and distribution tables</li>
+            </ol>
+        </section>
+
+        <footer>
+            <p><a href="index.html">← Back to Home</a> | <a href="models.html">Next: Models & Metrics →</a></p>
+        </footer>
+    </div>
+</body>
+</html>

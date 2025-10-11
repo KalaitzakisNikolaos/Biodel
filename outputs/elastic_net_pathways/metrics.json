@@ -1,0 +1,71 @@
+{
+  "best_params": {
+    "solver": "lbfgs",
+    "penalty": "l2",
+    "C": 2.0
+  },
+  "train_macro_f1": 0.9552539749189055,
+  "test_metrics": {
+    "macro_f1": 0.8843200898872873,
+    "balanced_accuracy": 0.8932399248880541,
+    "auroc_ovr": 0.9857034852501532
+  },
+  "classification_report": {
+    "Basal-like": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "HER2-enriched": {
+      "precision": 0.6470588235294118,
+      "recall": 0.7857142857142857,
+      "f1-score": 0.7096774193548387,
+      "support": 14.0
+    },
+    "Luminal A": {
+      "precision": 0.9047619047619048,
+      "recall": 0.8837209302325582,
+      "f1-score": 0.8941176470588236,
+      "support": 43.0
+    },
+    "Luminal B": {
+      "precision": 0.926829268292683,
+      "recall": 0.8837209302325582,
+      "f1-score": 0.9047619047619048,
+      "support": 43.0
+    },
+    "Normal-like": {
+      "precision": 0.9130434782608695,
+      "recall": 0.9130434782608695,
+      "f1-score": 0.9130434782608695,
+      "support": 23.0
+    },
+    "accuracy": 0.8943661971830986,
+    "macro avg": {
+      "precision": 0.8783386949689737,
+      "recall": 0.8932399248880541,
+      "f1-score": 0.8843200898872873,
+      "support": 142.0
+    },
+    "weighted avg": {
+      "precision": 0.900121436413796,
+      "recall": 0.8943661971830986,
+      "f1-score": 0.8963894690088665,
+      "support": 142.0
+    }
+  },
+  "nonzero_features": {
+    "per_class": [
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "union": 50
+  },
+  "n_train": 812,
+  "n_test": 142,
+  "n_genes": 50
+}

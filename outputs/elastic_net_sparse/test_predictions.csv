@@ -1,0 +1,143 @@
+sample_id,subtype_true,subtype_pred
+TCGA-A1-A0SE-01A,Luminal A,Luminal A
+TCGA-A1-A0SM-01A,HER2-enriched,HER2-enriched
+TCGA-A1-A0SP-01A,Normal-like,Normal-like
+TCGA-A2-A04Q-01A,Normal-like,Normal-like
+TCGA-A2-A04U-01A,Normal-like,Normal-like
+TCGA-A2-A04W-01A,HER2-enriched,HER2-enriched
+TCGA-A2-A0CS-01A,Luminal A,Luminal A
+TCGA-A2-A0CX-01A,HER2-enriched,HER2-enriched
+TCGA-A2-A0CZ-01A,Basal-like,Luminal A
+TCGA-A2-A0EU-01A,Luminal B,Luminal B
+TCGA-A2-A0EV-01A,Luminal B,Luminal A
+TCGA-A2-A0T4-01A,Luminal B,Luminal B
+TCGA-A2-A0YJ-01A,Normal-like,Normal-like
+TCGA-A2-A1G4-01A,Luminal B,Luminal B
+TCGA-A7-A0DB-01C,Luminal A,Luminal A
+TCGA-A7-A0DC-01B,Luminal A,Luminal A
+TCGA-A7-A13F-01A,Luminal B,Luminal B
+TCGA-A7-A26F-01A,Normal-like,Normal-like
+TCGA-A8-A06P-01A,Luminal A,Luminal A
+TCGA-A8-A06R-01A,Luminal B,Luminal B
+TCGA-A8-A06U-01A,Luminal B,Luminal B
+TCGA-A8-A06X-01A,Luminal B,Luminal B
+TCGA-A8-A07C-01A,Normal-like,Normal-like
+TCGA-A8-A081-01A,HER2-enriched,HER2-enriched
+TCGA-A8-A08Z-01A,Luminal A,Luminal A
+TCGA-A8-A09D-01A,Luminal B,Luminal B
+TCGA-AN-A0AJ-01A,Luminal B,Luminal B
+TCGA-AN-A0FJ-01A,Normal-like,Normal-like
+TCGA-AN-A0FV-01A,HER2-enriched,HER2-enriched
+TCGA-AO-A03L-01A,Luminal B,Luminal B
+TCGA-AO-A03U-01B,Basal-like,Basal-like
+TCGA-AO-A0J3-01A,Luminal B,Luminal B
+TCGA-AO-A0JB-01A,Luminal A,Basal-like
+TCGA-AO-A0JC-01A,Luminal A,Luminal A
+TCGA-AO-A0JD-01A,Luminal B,Luminal B
+TCGA-AO-A0JF-01A,Luminal A,Luminal A
+TCGA-AO-A124-01A,Normal-like,Normal-like
+TCGA-AO-A129-01A,Normal-like,Normal-like
+TCGA-AO-A12E-01A,Luminal B,Luminal B
+TCGA-AO-A1KP-01A,Luminal B,Luminal B
+TCGA-AO-A1KT-01A,Luminal B,Luminal B
+TCGA-AR-A0TR-01A,Luminal A,Luminal A
+TCGA-AR-A0TW-01A,Luminal A,Luminal B
+TCGA-AR-A0U2-01A,Luminal B,Luminal B
+TCGA-AR-A1AT-01A,HER2-enriched,HER2-enriched
+TCGA-AR-A24K-01A,Luminal B,Luminal B
+TCGA-AR-A24L-01A,Luminal B,Luminal B
+TCGA-AR-A24N-01A,Luminal B,Luminal B
+TCGA-AR-A24P-01A,Luminal B,Luminal B
+TCGA-AR-A24Q-01A,Normal-like,Normal-like
+TCGA-AR-A24X-01A,Luminal A,Luminal A
+TCGA-AR-A250-01A,HER2-enriched,HER2-enriched
+TCGA-AR-A252-01A,Luminal A,Luminal A
+TCGA-B6-A0IJ-01A,Normal-like,Normal-like
+TCGA-B6-A0IN-01A,Luminal A,Luminal A
+TCGA-B6-A0IO-01A,Luminal A,Luminal B
+TCGA-B6-A0X1-01A,Normal-like,Normal-like
+TCGA-B6-A1KF-01A,Normal-like,Normal-like
+TCGA-B6-A1KI-01A,Luminal A,Luminal A
+TCGA-B6-A1KN-01A,HER2-enriched,HER2-enriched
+TCGA-BH-A0AZ-11A,Basal-like,Basal-like
+TCGA-BH-A0B3-11B,Basal-like,Basal-like
+TCGA-BH-A0B7-11A,Basal-like,Basal-like
+TCGA-BH-A0B8-01A,Luminal A,Luminal A
+TCGA-BH-A0B9-01A,Normal-like,Normal-like
+TCGA-BH-A0BP-01A,Luminal A,Luminal A
+TCGA-BH-A0BQ-01A,Luminal A,Luminal A
+TCGA-BH-A0BR-01A,HER2-enriched,HER2-enriched
+TCGA-BH-A0BV-01A,Luminal A,Luminal B
+TCGA-BH-A0E0-11A,Basal-like,Basal-like
+TCGA-BH-A0E2-01A,Luminal B,Luminal B
+TCGA-BH-A0E7-01A,Luminal A,Luminal A
+TCGA-BH-A0GY-01A,Luminal B,Luminal B
+TCGA-BH-A0HI-01A,Luminal A,Luminal A
+TCGA-BH-A18K-01A,Luminal B,Luminal B
+TCGA-BH-A18L-11A,Basal-like,Basal-like
+TCGA-BH-A18Q-01A,Normal-like,Normal-like
+TCGA-BH-A18S-01A,Luminal A,Luminal A
+TCGA-BH-A1ET-01A,Luminal A,Luminal A
+TCGA-BH-A1ET-11B,Basal-like,Basal-like
+TCGA-BH-A1F0-11B,Basal-like,Basal-like
+TCGA-BH-A1FE-11B,Basal-like,Basal-like
+TCGA-BH-A1FJ-11B,Basal-like,Basal-like
+TCGA-BH-A1FM-11B,Basal-like,Basal-like
+TCGA-BH-A204-11A,Basal-like,Basal-like
+TCGA-BH-A28Q-01A,Luminal A,Luminal A
+TCGA-C8-A12M-01A,Luminal B,Luminal B
+TCGA-C8-A12N-01A,Luminal A,Luminal A
+TCGA-C8-A12V-01A,Normal-like,Normal-like
+TCGA-C8-A12Y-01A,Luminal B,Luminal B
+TCGA-C8-A12Z-01A,HER2-enriched,HER2-enriched
+TCGA-C8-A133-01A,Luminal A,Luminal A
+TCGA-C8-A137-01A,HER2-enriched,HER2-enriched
+TCGA-C8-A1HI-01A,Luminal A,Luminal A
+TCGA-C8-A26V-01A,Luminal B,Luminal B
+TCGA-C8-A26Z-01A,Luminal B,Luminal A
+TCGA-D8-A13Y-01A,Luminal B,Luminal B
+TCGA-D8-A141-01A,Luminal A,Luminal A
+TCGA-D8-A143-01A,Normal-like,Normal-like
+TCGA-D8-A1JM-01A,Normal-like,Normal-like
+TCGA-D8-A1XO-01A,Luminal A,Luminal A
+TCGA-D8-A1XT-01A,HER2-enriched,HER2-enriched
+TCGA-D8-A1XW-01A,Normal-like,Normal-like
+TCGA-D8-A1Y2-01A,Luminal B,Luminal B
+TCGA-D8-A27G-01A,Luminal B,Luminal B
+TCGA-E2-A10B-01A,Luminal B,Luminal B
+TCGA-E2-A14Q-01A,Luminal A,Luminal A
+TCGA-E2-A14S-01A,Luminal B,Luminal B
+TCGA-E2-A150-01A,Normal-like,Normal-like
+TCGA-E2-A15G-01A,Luminal A,Luminal A
+TCGA-E2-A15I-11A,Basal-like,Basal-like
+TCGA-E2-A15R-01A,Luminal B,Luminal B
+TCGA-E2-A1BC-01A,Basal-like,Luminal A
+TCGA-E2-A1BC-11A,Basal-like,Basal-like
+TCGA-E2-A1IF-01A,Luminal A,Luminal A
+TCGA-E2-A1IL-01A,Luminal A,Luminal A
+TCGA-E2-A1IU-01A,Luminal A,Luminal A
+TCGA-E2-A1LB-11A,Basal-like,Basal-like
+TCGA-E2-A1LG-01A,Normal-like,Normal-like
+TCGA-E2-A1LH-01A,Normal-like,Normal-like
+TCGA-E9-A1N3-01A,Luminal A,Luminal A
+TCGA-E9-A1N5-11A,Normal-like,Normal-like
+TCGA-E9-A1N6-01A,Luminal B,Luminal B
+TCGA-E9-A1N9-01A,HER2-enriched,Luminal B
+TCGA-E9-A1NH-01A,Luminal A,Luminal A
+TCGA-E9-A1QZ-01A,Luminal B,Luminal B
+TCGA-E9-A1R3-01A,Basal-like,Luminal A
+TCGA-E9-A1R4-01A,Luminal B,Luminal B
+TCGA-E9-A1RF-01A,Luminal A,HER2-enriched
+TCGA-E9-A1RI-01A,Luminal A,Luminal A
+TCGA-E9-A229-01A,Luminal B,Luminal A
+TCGA-E9-A22A-01A,Luminal B,Luminal B
+TCGA-E9-A248-01A,HER2-enriched,HER2-enriched
+TCGA-EW-A1IW-01A,Luminal B,HER2-enriched
+TCGA-EW-A1IX-01A,Luminal A,Luminal A
+TCGA-EW-A1J5-01A,Luminal B,Luminal B
+TCGA-EW-A1P6-01A,Luminal B,Luminal B
+TCGA-EW-A1PG-01A,Basal-like,Basal-like
+TCGA-GM-A2DC-01A,Luminal A,Luminal A
+TCGA-GM-A2DI-01A,Luminal A,Luminal A
+TCGA-GM-A2DK-01A,Luminal A,Luminal A
+TCGA-GM-A2DO-01A,Luminal B,Luminal B

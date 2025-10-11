@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRCA PAM50: Elastic Net vs CVAE - Project Showcase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧬 BRCA PAM50 Classification</h1>
+            <p class="subtitle">Elastic Net vs Conditional VAE with External Validation</p>
+            <p style="color: #6b7280;">Last updated: October 11, 2025</p>
+        </header>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>This project implements and compares two approaches for PAM50 breast cancer subtype classification from RNA-Seq data:</p>
+            <ul style="margin-left: 30px; margin-bottom: 20px;">
+                <li><strong>Interpretable Baseline:</strong> Elastic Net on MSigDB Hallmark ssGSEA pathways</li>
+                <li><strong>Deep Learning:</strong> Conditional Variational Autoencoder (CVAE) with classifier head</li>
+            </ul>
+            <p>Both models were trained on TCGA BRCA cohort and validated externally on GSE96058 and METABRIC cohorts.</p>
+        </section>
+
+        <nav class="nav">
+            <h2>Navigate Project</h2>
+            <ul>
+                <li><a href="overview.html">📊 Project Overview</a></li>
+                <li><a href="models.html">🤖 Models & Metrics</a></li>
+                <li><a href="external_validation.html">🔬 External Validation</a></li>
+                <li><a href="figures.html">📈 Figures Gallery</a></li>
+                <li><a href="external/METABRIC/index.html">🧪 METABRIC Report</a></li>
+                <li><a href="external/GSE96058/index.html">🧪 GSE96058 Report</a></li>
+            </ul>
+        </nav>
+
+        <section>
+            <h2>Key Results</h2>
+            
+            <h3>Test Set Performance (TCGA)</h3>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h4>Elastic Net (ssGSEA)</h4>
+                    <div class="metric-value">0.884</div>
+                    <p>Macro F1</p>
+                    <p style="margin-top: 10px;">AUROC: 0.985 | Balanced Acc: 0.898</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Best CVAE</h4>
+                    <div class="metric-value">0.829</div>
+                    <p>Macro F1</p>
+                    <p style="margin-top: 10px;">AUROC: 0.975 | Balanced Acc: 0.813</p>
+                </div>
+            </div>
+
+            <h3>External Validation</h3>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h4>GSE96058</h4>
+                    <p><span class="badge">3,409 samples</span></p>
+                    <p style="margin-top: 10px;">Microarray expression data</p>
+                    <p>EN (ssGSEA) & CVAE (mean-z, ssGSEA)</p>
+                </div>
+                <div class="metric-card">
+                    <h4>METABRIC</h4>
+                    <p><span class="badge">1,980 samples</span></p>
+                    <p style="margin-top: 10px;">Illumina microarray (cBioPortal)</p>
+                    <p>EN (ssGSEA, mean-z) & CVAE (ssGSEA, mean-z)</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Artifacts</h2>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>📄 Summary Report</h4>
+                    <p><a href="summary.md">summary.md</a></p>
+                    <p style="color: #6b7280; font-size: 0.9em;">Comprehensive project summary</p>
+                </div>
+                <div class="link-card">
+                    <h4>📋 Distribution Tables</h4>
+                    <p><a href="../outputs/external_eval/METABRIC_distributions.csv">METABRIC_distributions.csv</a></p>
+                    <p><a href="../outputs/external_eval/GSE96058_distributions.csv">GSE96058_distributions.csv</a></p>
+                </div>
+                <div class="link-card">
+                    <h4>🔧 Scripts</h4>
+                    <p><a href="../scripts/evaluate_external.py">evaluate_external.py</a></p>
+                    <p><a href="../scripts/evaluate_external_cvae.py">evaluate_external_cvae.py</a></p>
+                    <p><a href="../scripts/build_external_report.py">build_external_report.py</a></p>
+                </div>
+                <div class="link-card">
+                    <h4>💾 Model Outputs</h4>
+                    <p><a href="../outputs/elastic_net_pathways_ssgsea_en_broad/">Elastic Net</a></p>
+                    <p><a href="../outputs/cvae_sweeps/b0.2_cw1.0/">Best CVAE</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Quick Links</h2>
+            <ul style="margin-left: 30px;">
+                <li><a href="external/METABRIC/index.html">METABRIC Interactive Report</a> - Distributions, KDEs, entropy, top-5 tables</li>
+                <li><a href="external/GSE96058/index.html">GSE96058 Interactive Report</a> - Distributions, KDEs, entropy, top-5 tables</li>
+                <li><a href="../README.md">README.md</a> - Setup and usage instructions</li>
+                <li><a href="../data/external/METABRIC/HOW_TO_GET_DATA.md">Data Download Guide</a></li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>BRCA PAM50 Classification Project | October 2025</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Interpretable baseline with pathway features + deep latent modeling</p>
+        </footer>
+    </div>
+</body>
+</html>

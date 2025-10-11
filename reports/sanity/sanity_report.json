@@ -1,0 +1,36 @@
+{
+  "overlap_count": 0,
+  "overlap_ids": [],
+  "class_distribution": {
+    "train_val": {
+      "Luminal A": 249,
+      "Luminal B": 243,
+      "Normal-like": 131,
+      "Basal-like": 109,
+      "HER2-enriched": 80
+    },
+    "test": {
+      "Luminal A": 43,
+      "Luminal B": 43,
+      "Normal-like": 23,
+      "Basal-like": 19,
+      "HER2-enriched": 14
+    },
+    "overall": {
+      "Luminal A": 288,
+      "Luminal B": 284,
+      "Normal-like": 150,
+      "Basal-like": 128,
+      "HER2-enriched": 94
+    }
+  },
+  "exact_duplicate_pairs": [],
+  "perm_macro_f1_scores": [
+    0.13621201493541918,
+    0.16363971945367295,
+    0.27314832535885164,
+    0.202002442002442,
+    0.28480522714581225
+  ],
+  "perm_macro_f1_mean": 0.2119615457792396
+}

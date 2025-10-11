@@ -1,0 +1,403 @@
+\documentclass[9pt,a4paper,landscape]{article}
+
+% Πακέτα
+\usepackage{xltxtra}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{a4paper, landscape, left=0.8cm, right=0.8cm, top=0.8cm, bottom=0.8cm}
+\usepackage{multicol}
+\usepackage{enumitem}
+\setlist{noitemsep, topsep=1pt, leftmargin=0.6cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning}
+
+% Γραμματοσειρές
+\setmainfont{DejaVu Sans Condensed}
+\setmonofont[Scale=0.85]{DejaVu Sans Mono}
+
+% Spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\columnsep}{0.6cm}
+
+% Colors
+\definecolor{titlecolor}{RGB}{0,51,102}
+\definecolor{sectioncolor}{RGB}{0,102,204}
+\definecolor{highlight}{RGB}{255,235,59}
+\definecolor{warning}{RGB}{244,67,54}
+\definecolor{success}{RGB}{76,175,80}
+\definecolor{info}{RGB}{33,150,243}
+\definecolor{theory}{RGB}{156,39,176}
+
+% Custom boxes
+\tcbset{
+    mybox/.style={
+        colback=#1!10,
+        colframe=#1,
+        boxrule=0.5pt,
+        arc=2pt,
+        left=2pt,
+        right=2pt,
+        top=2pt,
+        bottom=2pt,
+        fontupper=\small
+    }
+}
+
+% Title
+\title{\vspace{-1.8cm}\textbf{\huge Αναλυτικό Cheat Sheet: PAM50 Classification}\\[0.15cm]
+\large Θεωρία, Μεθοδολογία, Ερωτήσεις \& Απαντήσεις}
+\author{}
+\date{\vspace{-0.8cm}}
+
+\begin{document}
+
+\maketitle
+\vspace{-1cm}
+
+\begin{multicols}{3}
+
+\begin{tcolorbox}[colback=titlecolor!10, colframe=titlecolor, title=\textbf{🎯 Το Πρόβλημα σε 30 Δευτερόλεπτα}]
+\textbf{Τι κάνουμε;} Ταξινομούμε καρκίνο μαστού σε 5 υποτύπους (PAM50) από RNA-Seq data.\\[4pt]
+\textbf{Γιατί δύσκολο;} 20,000 γονίδια, λίγα δείγματα, batch effects.\\[4pt]
+\textbf{Λύση μας;} Χρήση 50 pathways αντί για γονίδια + σύγκριση 2 μοντέλων.\\[4pt]
+\textbf{Novelty;} Pathway-based + cross-platform validation + interpretability focus.
+\end{tcolorbox}
+
+\section*{\color{sectioncolor}📊 Dataset Quick Facts}
+
+\textbf{TCGA BRCA (Training):}
+\begin{itemize}
+\item 1,222 δείγματα RNA-Seq
+\item 5 κλάσεις: Basal, HER2, LumA, LumB, Normal
+\item Split: 855 train / 183 val / 184 test
+\item Features: 50 Hallmark pathways (ssGSEA scores)
+\end{itemize}
+
+\textbf{External Validation:}
+\begin{itemize}
+\item GSE96058: 3,409 samples (Affymetrix)
+\item METABRIC: 1,980 samples (Illumina)
+\item \textcolor{warning}{\textbf{Χωρίς labels!}} Μόνο distribution analysis
+\end{itemize}
+
+\section*{\color{sectioncolor}🧬 Τι Είναι το PAM50;}
+
+\textbf{Prediction Analysis of Microarray 50}\\
+Σύστημα ταξινόμησης βάσει 50-gene signature (Parker 2009).
+
+\textbf{Οι 5 υπότυποι:}
+\begin{enumerate}
+\item \textbf{Basal-like:} Triple-negative (ER-/PR-/HER2-), κακή πρόγνωση, νέες ασθενείς
+\item \textbf{HER2-enriched:} HER2+, στόχος trastuzumab (Herceptin)
+\item \textbf{Luminal A:} ER+, χαμηλό Ki-67, άριστη πρόγνωση, ορμονοθεραπεία
+\item \textbf{Luminal B:} ER+, υψηλό Ki-67, χημειοθεραπεία
+\item \textbf{Normal-like:} Αμφιλεγόμενος, ομοιότητα με φυσιολογικό ιστό
+\end{enumerate}
+
+\textbf{Κλινική χρήση:}\\
+Καθορίζει θεραπεία (ορμονική vs χημειο vs targeted) και πρόγνωση.
+
+\section*{\color{sectioncolor}🔬 Τι Είναι το ssGSEA;}
+
+\textbf{Single Sample Gene Set Enrichment Analysis}\\
+Υπολογίζει πόσο "ενεργό" είναι ένα pathway σε 1 δείγμα.
+
+\textbf{Input:} 
+\begin{itemize}
+\item Gene expression matrix (1 sample × 20,000 genes)
+\item Gene set (π.χ. "TNFA signaling" = 200 genes)
+\end{itemize}
+
+\textbf{Process:}
+\begin{enumerate}
+\item Κατατάσσουμε γονίδια κατά έκφραση (highest $\to$ lowest)
+\item Υπολογίζουμε enrichment score (ES) με random walk
+\item Όσο πιο ψηλά στη λίστα τα γονίδια του pathway, τόσο πιο θετικό το ES
+\end{enumerate}
+
+\textbf{Output:} Enrichment score $\in [-1, 1]$ per pathway.
+
+\textbf{Γιατί χρήσιμο;}
+\begin{itemize}
+\item Μειώνει διαστασιμότητα (20K $\to$ 50)
+\item Βιολογική ερμηνεία (pathway names)
+\item Πιο robust σε batch effects από μεμονωμένα γονίδια
+\end{itemize}
+
+\section*{\color{sectioncolor}🎓 Elastic Net 101}
+
+\textbf{Τι είναι;}\\
+Logistic regression με L1 (Lasso) + L2 (Ridge) penalty.
+
+\textbf{Loss function:}
+\[
+\min_w \{ -\log P(y|x,w) + \lambda [\alpha \|w\|_1 + (1-\alpha)\|w\|_2^2] \}
+\]
+
+\textbf{Hyperparameters:}
+\begin{itemize}
+\item $C = 1/\lambda$: Ισχύς regularization (μεγάλο $C$ = λιγότερο penalty)
+\item $\alpha \in [0,1]$: L1 ratio (0=Ridge, 1=Lasso, 0.5=50-50)
+\end{itemize}
+
+\textbf{Τι κάνει το L1 (Lasso);}\\
+Κάνει μερικά weights \textbf{ακριβώς 0} $\to$ feature selection.
+
+\textbf{Τι κάνει το L2 (Ridge);}\\
+Μικραίνει όλα τα weights $\to$ αποφυγή overfitting.
+
+\textbf{Γιατί Elastic Net;}
+\begin{itemize}
+\item L1: Feature selection (ποια pathways σημαντικά;)
+\item L2: Stability (όταν features συσχετίζονται)
+\item Ερμηνευσιμότητα: $w_k^{(p)}$ = importance pathway $p$ για κλάση $k$
+\end{itemize}
+
+\textbf{Grid search strategy:}\\
+Δοκιμάζουμε 6 τιμές $C$ × 6 τιμές $\alpha$ = 36 combos.\\
+Επιλογή: Best validation macro F1.
+
+\section*{\color{sectioncolor}🤖 VAE/CVAE 101}
+
+\textbf{VAE = Variational Autoencoder}\\
+Generative model που μαθαίνει latent representations.
+
+\textbf{Components:}
+\begin{itemize}
+\item \textbf{Encoder:} $x \to (\mu, \sigma)$ (compress)
+\item \textbf{Latent sampling:} $z \sim \mathcal{N}(\mu, \sigma^2)$
+\item \textbf{Decoder:} $z \to \hat{x}$ (reconstruct)
+\end{itemize}
+
+\textbf{Loss:}
+\[
+\mathcal{L} = \|x - \hat{x}\|^2 + \beta \cdot D_{KL}(q(z|x) \| \mathcal{N}(0,1))
+\]
+
+\textbf{Τι είναι το KL divergence;}\\
+Μετρά πόσο "μακριά" είναι η $q(z|x)$ από την πρότυπη Gaussian $\mathcal{N}(0,1)$.\\
+Regularization $\to$ αποτρέπει το latent space να "σκάσει".
+
+\textbf{CVAE = Conditional VAE}\\
+Προσθέτουμε \textbf{classifier head} στο latent $z$:
+\[
+z \to \text{logits} \to \text{softmax} \to P(y|z)
+\]
+
+\textbf{Γιατί χρήσιμο;}
+\begin{itemize}
+\item Latent $z$ = compressed biological info
+\item Μπορούμε να το visualize με UMAP
+\item Generative: Sampling νέων δειγμάτων
+\end{itemize}
+
+\textbf{β-VAE:}\\
+Μεγάλο $\beta$ = πιο "ομαλό" latent space (disentanglement).\\
+Μικρό $\beta$ = καλύτερη reconstruction.
+
+\textbf{Δικό μας sweep:}
+\begin{itemize}
+\item $\beta \in \{0.1, 0.2, 0.5\}$
+\item $w_{cls} \in \{1.0, 2.0, 3.0\}$ (classification weight)
+\item Total: 9 configs
+\end{itemize}
+
+\section*{\color{sectioncolor}📈 Metrics που Θα Ρωτήσουν}
+
+\textbf{Macro F1:}\\
+Μέσος όρος F1 ανά κλάση (αντισταθμίζει imbalance).\\
+$\text{F1}_k = \frac{2 \cdot \text{Prec}_k \cdot \text{Rec}_k}{\text{Prec}_k + \text{Rec}_k}$
+
+\textbf{Balanced Accuracy:}\\
+Μέσος όρος recall ανά κλάση.\\
+$\text{BAcc} = \frac{1}{K} \sum_{k=1}^K \text{Recall}_k$
+
+\textbf{AUROC (One-vs-Rest):}\\
+Για κάθε κλάση $k$: "κλάση $k$ vs όλες οι άλλες".\\
+Μέσος όρος των 5 AUC.
+
+\textbf{Γιατί Macro F1 αντί Accuracy;}\\
+Με class imbalance, το accuracy παραπλανεί.\\
+Π.χ. αν Normal-like = 7\%, το μοντέλο μπορεί να το αγνοήσει και να πάρει 93\% accuracy!
+
+\section*{\color{sectioncolor}🔥 Τι Θα Σε Ρωτήσουν (Top 10)}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{1. Γιατί pathways και όχι γονίδια;}\\
+→ Dimensionality (20K $\to$ 50), interpretability, robustness.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{2. Τι είναι το novelty;}\\
+→ (1) Pathway-based features, (2) Fair comparison EN vs CVAE, (3) Cross-platform validation, (4) Interpretability-first deep learning.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{3. Πώς αντιμετωπίζετε το overfitting;}\\
+→ EN: Regularization (L1+L2). CVAE: Early stopping, KL regularization.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{4. Πώς επιλέγετε hyperparameters;}\\
+→ Grid search με 5-fold CV στο train set, selection με validation F1.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{5. Τι κάνετε για class imbalance;}\\
+→ Balanced class weights, stratified splits, macro F1 metric.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{6. Πώς γίνεται η external validation χωρίς labels;}\\
+→ Predicted distributions, confidence analysis, σύγκριση με βιβλιογραφία.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{7. Γιατί CVAE και όχι απλό autoencoder;}\\
+→ VAE μαθαίνει distributions (generative), όχι point estimates.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{8. Τι σημαίνει το $\beta$ στο β-VAE;}\\
+→ Weight του KL term. Μεγάλο $\beta$ = πιο "ομαλό" latent space.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{9. Ποιο μοντέλο αναμένεις να είναι καλύτερο;}\\
+→ Elastic Net πιο ακριβές (F1=0.88 vs 0.83). CVAE πιο πλούσιο latent space.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warning!10, colframe=warning]
+\textbf{10. Πώς ερμηνεύεις τα αποτελέσματα;}\\
+→ EN: Pathway coefficients. CVAE: UMAP του $z$, reconstruction errors.
+\end{tcolorbox}
+
+\section*{\color{sectioncolor}🧪 Technical Jargon (Λεξιλόγιο)}
+
+\textbf{RNA-Seq:} Τεχνολογία μέτρησης γονιδιακής έκφρασης (next-gen sequencing).
+
+\textbf{TPM (Transcripts Per Million):} Normalization method για RNA-Seq (αντισταθμίζει μήκος γονιδίου και library size).
+
+\textbf{Pathway:} Σύνολο γονιδίων που συμμετέχουν σε μία βιολογική διαδικασία (π.χ. "Apoptosis" = 161 genes).
+
+\textbf{MSigDB Hallmark:} Curated collection 50 pathways (Broad Institute).
+
+\textbf{Batch effects:} Τεχνικές διαφορές μεταξύ πειραμάτων (πλατφόρμα, lab, ημερομηνία).
+
+\textbf{Microarray:} Παλιότερη τεχνολογία (probes για συγκεκριμένα γονίδια).
+
+\textbf{Affymetrix GPL570:} Δημοφιλής microarray πλατφόρμα (~54K probes).
+
+\textbf{TCGA:} The Cancer Genome Atlas (NIH project, 33 cancer types).
+
+\textbf{GEO:} Gene Expression Omnibus (NCBI repository).
+
+\textbf{Stratified split:} Διατήρηση αναλογιών κλάσεων στο train/val/test.
+
+\textbf{Softmax:} $P(y=k|x) = \frac{\exp(z_k)}{\sum_j \exp(z_j)}$ (normalize logits σε probabilities).
+
+\textbf{Reparameterization trick:} $z = \mu + \sigma \cdot \epsilon$, $\epsilon \sim \mathcal{N}(0,1)$ (επιτρέπει backprop στο VAE).
+
+\section*{\color{sectioncolor}💡 Ερωτήσεις Trap (Παγίδες)}
+
+\begin{tcolorbox}[colback=success!10, colframe=success]
+\textbf{Trap 1:} "Γιατί όχι PCA αντί για VAE;"\\
+\textbf{Απάντηση:} PCA γραμμικό, VAE μη-γραμμικό. VAE generative, PCA όχι. VAE probabilistic (distributions), PCA deterministic.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=success!10, colframe=success]
+\textbf{Trap 2:} "Τι γίνεται αν το CVAE overfittάρει;"\\
+\textbf{Απάντηση:} Early stopping (patience=10), KL regularization ($\beta$), dropout (αν χρειαστεί).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=success!10, colframe=success]
+\textbf{Trap 3:} "Πώς ξέρεις ότι τα pathways είναι καλά;"\\
+\textbf{Απάντηση:} MSigDB Hallmark curated από ειδικούς (Liberzon 2015). Validation: Αν το "ESTROGEN\_RESPONSE" έχει υψηλό weight για Luminal, είναι βιολογικά σωστό.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=success!10, colframe=success]
+\textbf{Trap 4:} "Γιατί όχι neural network αντί EN;"\\
+\textbf{Απάντηση:} EN ερμηνεύσιμο (pathway coefficients). NN black-box. Με 50 features, το EN αρκεί.
+\end{tcolorbox}
+
+\section*{\color{sectioncolor}📝 One-Liners για Παρουσίαση}
+
+\textbf{Opening:}\\
+"Ο καρκίνος του μαστού δεν είναι μία νόσος, αλλά 5 μοριακά διακριτές ασθένειες. Το PAM50 τις διακρίνει από γονιδιακή έκφραση."
+
+\textbf{Problem:}\\
+"Με 20,000 γονίδια και λίγα δείγματα, έχουμε curse of dimensionality. Λύση: 50 pathways."
+
+\textbf{Novelty:}\\
+"Πρώτη συστηματική σύγκριση pathway-based Elastic Net vs CVAE με cross-platform validation."
+
+\textbf{Elastic Net:}\\
+"Το Elastic Net είναι σαν feature selection με built-in regularization. Μας δείχνει ποια pathways σημαντικά."
+
+\textbf{CVAE:}\\
+"Το CVAE συμπιέζει 50 pathways σε 16 latent dimensions. Μπορούμε να τα visualize και να καταλάβουμε τη δομή."
+
+\textbf{External validation:}\\
+"Δοκιμάζουμε σε 3,409 + 1,980 δείγματα από διαφορετικές πλατφορμές. Αν δουλεύει εκεί, είναι robust."
+
+\textbf{Closing:}\\
+"Expected: Elastic Net πιο ακριβές, CVAE πιο exploratory. Και τα δύο reproducible με open-source code."
+
+\section*{\color{sectioncolor}⚡ Quick Math Reminders}
+
+\textbf{L1 norm (Lasso):}\\
+$\|w\|_1 = \sum_i |w_i|$ → Sparse solutions (μερικά $w_i = 0$).
+
+\textbf{L2 norm (Ridge):}\\
+$\|w\|_2^2 = \sum_i w_i^2$ → Shrinks all weights.
+
+\textbf{KL divergence:}\\
+$D_{KL}(q \| p) = \int q(z) \log \frac{q(z)}{p(z)} dz$\\
+Για VAE: $D_{KL}(\mathcal{N}(\mu,\sigma^2) \| \mathcal{N}(0,1)) = \frac{1}{2}[\mu^2 + \sigma^2 - \log\sigma^2 - 1]$
+
+\textbf{Cross-entropy (classification):}\\
+$\mathcal{L}_{CE} = -\sum_{k=1}^K y_k \log \hat{y}_k$
+
+\section*{\color{sectioncolor}🎬 Presentation Flow}
+
+\textbf{1. Intro (1 min):}\\
+Τι είναι PAM50, γιατί σημαντικό.
+
+\textbf{2. Problem (1 min):}\\
+Curse of dimensionality, batch effects, imbalance.
+
+\textbf{3. Novelty (1 min):}\\
+4 καινοτομίες (pathways, comparison, validation, interpretability).
+
+\textbf{4. Data (30 sec):}\\
+TCGA 1,222, GSE96058 3,409, METABRIC 1,980.
+
+\textbf{5. Method (2 min):}\\
+Elastic Net (30 sec math + interpretability).\\
+CVAE (30 sec math + latent space).
+
+\textbf{6. Evaluation (30 sec):}\\
+Macro F1, AUROC, confusion matrix, UMAP.
+
+\textbf{7. Timeline (30 sec):}\\
+10 weeks, deliverables per phase.
+
+\textbf{8. Q\&A:}\\
+Use this cheat sheet!
+
+\vfill
+\begin{center}
+\textcolor{titlecolor}{\textbf{\Large Καλή επιτυχία! 🚀}}
+\end{center}
+
+\end{multicols}
+
+\end{document}

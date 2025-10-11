@@ -1,0 +1,4 @@
+,Basal-like,HER2-enriched,Luminal A,Luminal B,Normal-like
+results_ssgsea_fixed3_debug,0,30,0,1462,1917
+cvae_ssgsea,0,123,0,1,3285
+cvae_meanz,1868,50,695,206,590

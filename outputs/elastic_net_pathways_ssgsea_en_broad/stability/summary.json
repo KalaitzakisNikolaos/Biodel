@@ -1,0 +1,9 @@
+{
+  "n_bootstrap": 100,
+  "C": 2.0,
+  "l1_ratio": 0.7,
+  "class_weight": "balanced",
+  "n_classes": 5,
+  "n_features": 50,
+  "random_state": 42
+}

@@ -1,0 +1,251 @@
+class,pathway,frequency
+Basal-like,Adipogenesis,0.32
+HER2-enriched,Adipogenesis,0.54
+Luminal A,Adipogenesis,0.67
+Luminal B,Adipogenesis,0.81
+Normal-like,Adipogenesis,0.23
+Basal-like,Allograft Rejection,0.98
+HER2-enriched,Allograft Rejection,0.53
+Luminal A,Allograft Rejection,0.75
+Luminal B,Allograft Rejection,0.52
+Normal-like,Allograft Rejection,0.25
+Basal-like,Androgen Response,0.81
+HER2-enriched,Androgen Response,0.99
+Luminal A,Androgen Response,0.84
+Luminal B,Androgen Response,0.59
+Normal-like,Androgen Response,0.95
+Basal-like,Angiogenesis,0.48
+HER2-enriched,Angiogenesis,0.73
+Luminal A,Angiogenesis,0.72
+Luminal B,Angiogenesis,0.83
+Normal-like,Angiogenesis,0.41
+Basal-like,Apical Junction,1.0
+HER2-enriched,Apical Junction,0.73
+Luminal A,Apical Junction,0.67
+Luminal B,Apical Junction,1.0
+Normal-like,Apical Junction,0.92
+Basal-like,Apical Surface,0.39
+HER2-enriched,Apical Surface,0.62
+Luminal A,Apical Surface,0.64
+Luminal B,Apical Surface,0.97
+Normal-like,Apical Surface,0.8
+Basal-like,Apoptosis,0.58
+HER2-enriched,Apoptosis,0.59
+Luminal A,Apoptosis,0.66
+Luminal B,Apoptosis,1.0
+Normal-like,Apoptosis,0.92
+Basal-like,Bile Acid Metabolism,0.62
+HER2-enriched,Bile Acid Metabolism,0.98
+Luminal A,Bile Acid Metabolism,0.92
+Luminal B,Bile Acid Metabolism,0.72
+Normal-like,Bile Acid Metabolism,0.4
+Basal-like,Cholesterol Homeostasis,0.7
+HER2-enriched,Cholesterol Homeostasis,0.64
+Luminal A,Cholesterol Homeostasis,0.82
+Luminal B,Cholesterol Homeostasis,0.8
+Normal-like,Cholesterol Homeostasis,0.82
+Basal-like,Coagulation,0.29
+HER2-enriched,Coagulation,0.77
+Luminal A,Coagulation,0.59
+Luminal B,Coagulation,0.76
+Normal-like,Coagulation,0.95
+Basal-like,Complement,0.4
+HER2-enriched,Complement,0.66
+Luminal A,Complement,0.66
+Luminal B,Complement,0.95
+Normal-like,Complement,1.0
+Basal-like,DNA Repair,1.0
+HER2-enriched,DNA Repair,0.89
+Luminal A,DNA Repair,0.36
+Luminal B,DNA Repair,0.8
+Normal-like,DNA Repair,0.56
+Basal-like,E2F Targets,1.0
+HER2-enriched,E2F Targets,0.89
+Luminal A,E2F Targets,1.0
+Luminal B,E2F Targets,1.0
+Normal-like,E2F Targets,1.0
+Basal-like,Epithelial Mesenchymal Transition,0.8
+HER2-enriched,Epithelial Mesenchymal Transition,0.68
+Luminal A,Epithelial Mesenchymal Transition,0.84
+Luminal B,Epithelial Mesenchymal Transition,1.0
+Normal-like,Epithelial Mesenchymal Transition,0.91
+Basal-like,Estrogen Response Early,0.15
+HER2-enriched,Estrogen Response Early,0.97
+Luminal A,Estrogen Response Early,1.0
+Luminal B,Estrogen Response Early,1.0
+Normal-like,Estrogen Response Early,1.0
+Basal-like,Estrogen Response Late,0.35
+HER2-enriched,Estrogen Response Late,0.85
+Luminal A,Estrogen Response Late,0.88
+Luminal B,Estrogen Response Late,0.98
+Normal-like,Estrogen Response Late,1.0
+Basal-like,Fatty Acid Metabolism,0.22
+HER2-enriched,Fatty Acid Metabolism,0.97
+Luminal A,Fatty Acid Metabolism,0.66
+Luminal B,Fatty Acid Metabolism,0.58
+Normal-like,Fatty Acid Metabolism,0.99
+Basal-like,G2-M Checkpoint,1.0
+HER2-enriched,G2-M Checkpoint,0.98
+Luminal A,G2-M Checkpoint,1.0
+Luminal B,G2-M Checkpoint,1.0
+Normal-like,G2-M Checkpoint,0.99
+Basal-like,Glycolysis,0.76
+HER2-enriched,Glycolysis,0.93
+Luminal A,Glycolysis,0.82
+Luminal B,Glycolysis,0.93
+Normal-like,Glycolysis,0.99
+Basal-like,Hedgehog Signaling,0.54
+HER2-enriched,Hedgehog Signaling,0.86
+Luminal A,Hedgehog Signaling,0.8
+Luminal B,Hedgehog Signaling,0.62
+Normal-like,Hedgehog Signaling,0.77
+Basal-like,Hypoxia,0.77
+HER2-enriched,Hypoxia,0.81
+Luminal A,Hypoxia,0.6
+Luminal B,Hypoxia,0.64
+Normal-like,Hypoxia,0.55
+Basal-like,IL-2/STAT5 Signaling,0.62
+HER2-enriched,IL-2/STAT5 Signaling,0.84
+Luminal A,IL-2/STAT5 Signaling,0.75
+Luminal B,IL-2/STAT5 Signaling,0.7
+Normal-like,IL-2/STAT5 Signaling,0.37
+Basal-like,IL-6/JAK/STAT3 Signaling,0.04
+HER2-enriched,IL-6/JAK/STAT3 Signaling,0.95
+Luminal A,IL-6/JAK/STAT3 Signaling,0.63
+Luminal B,IL-6/JAK/STAT3 Signaling,0.44
+Normal-like,IL-6/JAK/STAT3 Signaling,0.72
+Basal-like,Inflammatory Response,0.11
+HER2-enriched,Inflammatory Response,0.97
+Luminal A,Inflammatory Response,0.38
+Luminal B,Inflammatory Response,0.76
+Normal-like,Inflammatory Response,0.75
+Basal-like,Interferon Alpha Response,0.66
+HER2-enriched,Interferon Alpha Response,0.83
+Luminal A,Interferon Alpha Response,0.51
+Luminal B,Interferon Alpha Response,0.89
+Normal-like,Interferon Alpha Response,0.42
+Basal-like,Interferon Gamma Response,0.95
+HER2-enriched,Interferon Gamma Response,0.48
+Luminal A,Interferon Gamma Response,0.55
+Luminal B,Interferon Gamma Response,0.45
+Normal-like,Interferon Gamma Response,0.24
+Basal-like,KRAS Signaling Dn,0.7
+HER2-enriched,KRAS Signaling Dn,0.75
+Luminal A,KRAS Signaling Dn,0.74
+Luminal B,KRAS Signaling Dn,0.98
+Normal-like,KRAS Signaling Dn,0.94
+Basal-like,KRAS Signaling Up,0.12
+HER2-enriched,KRAS Signaling Up,0.64
+Luminal A,KRAS Signaling Up,0.82
+Luminal B,KRAS Signaling Up,0.8
+Normal-like,KRAS Signaling Up,0.88
+Basal-like,Mitotic Spindle,1.0
+HER2-enriched,Mitotic Spindle,0.77
+Luminal A,Mitotic Spindle,0.94
+Luminal B,Mitotic Spindle,1.0
+Normal-like,Mitotic Spindle,0.88
+Basal-like,Myc Targets V1,0.37
+HER2-enriched,Myc Targets V1,0.76
+Luminal A,Myc Targets V1,0.86
+Luminal B,Myc Targets V1,0.57
+Normal-like,Myc Targets V1,1.0
+Basal-like,Myc Targets V2,0.98
+HER2-enriched,Myc Targets V2,0.89
+Luminal A,Myc Targets V2,0.57
+Luminal B,Myc Targets V2,0.7
+Normal-like,Myc Targets V2,0.38
+Basal-like,Myogenesis,0.37
+HER2-enriched,Myogenesis,0.95
+Luminal A,Myogenesis,0.67
+Luminal B,Myogenesis,0.6
+Normal-like,Myogenesis,0.6
+Basal-like,Notch Signaling,0.39
+HER2-enriched,Notch Signaling,0.93
+Luminal A,Notch Signaling,0.8
+Luminal B,Notch Signaling,1.0
+Normal-like,Notch Signaling,0.95
+Basal-like,Oxidative Phosphorylation,0.3
+HER2-enriched,Oxidative Phosphorylation,1.0
+Luminal A,Oxidative Phosphorylation,0.95
+Luminal B,Oxidative Phosphorylation,0.55
+Normal-like,Oxidative Phosphorylation,0.34
+Basal-like,PI3K/AKT/mTOR  Signaling,0.93
+HER2-enriched,PI3K/AKT/mTOR  Signaling,0.99
+Luminal A,PI3K/AKT/mTOR  Signaling,0.98
+Luminal B,PI3K/AKT/mTOR  Signaling,0.6
+Normal-like,PI3K/AKT/mTOR  Signaling,0.65
+Basal-like,Pancreas Beta Cells,0.6
+HER2-enriched,Pancreas Beta Cells,0.72
+Luminal A,Pancreas Beta Cells,0.67
+Luminal B,Pancreas Beta Cells,0.93
+Normal-like,Pancreas Beta Cells,0.8
+Basal-like,Pperoxisome,0.33
+HER2-enriched,Pperoxisome,0.87
+Luminal A,Pperoxisome,0.7
+Luminal B,Pperoxisome,0.73
+Normal-like,Pperoxisome,1.0
+Basal-like,Protein Secretion,0.59
+HER2-enriched,Protein Secretion,0.67
+Luminal A,Protein Secretion,0.65
+Luminal B,Protein Secretion,0.98
+Normal-like,Protein Secretion,0.65
+Basal-like,Reactive Oxygen Species Pathway,0.51
+HER2-enriched,Reactive Oxygen Species Pathway,0.83
+Luminal A,Reactive Oxygen Species Pathway,0.65
+Luminal B,Reactive Oxygen Species Pathway,0.73
+Normal-like,Reactive Oxygen Species Pathway,0.39
+Basal-like,Spermatogenesis,0.99
+HER2-enriched,Spermatogenesis,0.72
+Luminal A,Spermatogenesis,0.96
+Luminal B,Spermatogenesis,0.72
+Normal-like,Spermatogenesis,1.0
+Basal-like,TGF-beta Signaling,0.85
+HER2-enriched,TGF-beta Signaling,0.89
+Luminal A,TGF-beta Signaling,0.75
+Luminal B,TGF-beta Signaling,0.64
+Normal-like,TGF-beta Signaling,0.44
+Basal-like,TNF-alpha Signaling via NF-kB,0.98
+HER2-enriched,TNF-alpha Signaling via NF-kB,0.82
+Luminal A,TNF-alpha Signaling via NF-kB,0.78
+Luminal B,TNF-alpha Signaling via NF-kB,1.0
+Normal-like,TNF-alpha Signaling via NF-kB,0.58
+Basal-like,UV Response Dn,0.26
+HER2-enriched,UV Response Dn,0.89
+Luminal A,UV Response Dn,0.56
+Luminal B,UV Response Dn,0.59
+Normal-like,UV Response Dn,0.51
+Basal-like,UV Response Up,0.83
+HER2-enriched,UV Response Up,0.82
+Luminal A,UV Response Up,0.64
+Luminal B,UV Response Up,0.7
+Normal-like,UV Response Up,0.66
+Basal-like,Unfolded Protein Response,0.78
+HER2-enriched,Unfolded Protein Response,0.87
+Luminal A,Unfolded Protein Response,0.79
+Luminal B,Unfolded Protein Response,0.6
+Normal-like,Unfolded Protein Response,0.68
+Basal-like,Wnt-beta Catenin Signaling,1.0
+HER2-enriched,Wnt-beta Catenin Signaling,1.0
+Luminal A,Wnt-beta Catenin Signaling,0.72
+Luminal B,Wnt-beta Catenin Signaling,0.66
+Normal-like,Wnt-beta Catenin Signaling,0.63
+Basal-like,Xenobiotic Metabolism,0.83
+HER2-enriched,Xenobiotic Metabolism,0.74
+Luminal A,Xenobiotic Metabolism,0.67
+Luminal B,Xenobiotic Metabolism,0.55
+Normal-like,Xenobiotic Metabolism,0.87
+Basal-like,heme Metabolism,0.98
+HER2-enriched,heme Metabolism,1.0
+Luminal A,heme Metabolism,0.52
+Luminal B,heme Metabolism,0.95
+Normal-like,heme Metabolism,0.59
+Basal-like,mTORC1 Signaling,0.97
+HER2-enriched,mTORC1 Signaling,0.64
+Luminal A,mTORC1 Signaling,0.55
+Luminal B,mTORC1 Signaling,0.84
+Normal-like,mTORC1 Signaling,0.22
+Basal-like,p53 Pathway,0.64
+HER2-enriched,p53 Pathway,0.64
+Luminal A,p53 Pathway,0.83
+Luminal B,p53 Pathway,0.92
+Normal-like,p53 Pathway,0.95

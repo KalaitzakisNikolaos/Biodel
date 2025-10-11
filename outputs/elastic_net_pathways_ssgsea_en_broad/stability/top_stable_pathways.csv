@@ -1,0 +1,51 @@
+class,pathway,frequency,rank
+Basal-like,E2F Targets,1.0,1
+Basal-like,Mitotic Spindle,1.0,2
+Basal-like,Apical Junction,1.0,3
+Basal-like,Wnt-beta Catenin Signaling,1.0,4
+Basal-like,G2-M Checkpoint,1.0,5
+Basal-like,DNA Repair,1.0,6
+Basal-like,Spermatogenesis,0.99,7
+Basal-like,Allograft Rejection,0.98,8
+Basal-like,heme Metabolism,0.98,9
+Basal-like,Myc Targets V2,0.98,10
+HER2-enriched,Wnt-beta Catenin Signaling,1.0,1
+HER2-enriched,heme Metabolism,1.0,2
+HER2-enriched,Oxidative Phosphorylation,1.0,3
+HER2-enriched,Androgen Response,0.99,4
+HER2-enriched,PI3K/AKT/mTOR  Signaling,0.99,5
+HER2-enriched,G2-M Checkpoint,0.98,6
+HER2-enriched,Bile Acid Metabolism,0.98,7
+HER2-enriched,Inflammatory Response,0.97,8
+HER2-enriched,Estrogen Response Early,0.97,9
+HER2-enriched,Fatty Acid Metabolism,0.97,10
+Luminal A,G2-M Checkpoint,1.0,1
+Luminal A,Estrogen Response Early,1.0,2
+Luminal A,E2F Targets,1.0,3
+Luminal A,PI3K/AKT/mTOR  Signaling,0.98,4
+Luminal A,Spermatogenesis,0.96,5
+Luminal A,Oxidative Phosphorylation,0.95,6
+Luminal A,Mitotic Spindle,0.94,7
+Luminal A,Bile Acid Metabolism,0.92,8
+Luminal A,Estrogen Response Late,0.88,9
+Luminal A,Myc Targets V1,0.86,10
+Luminal B,Epithelial Mesenchymal Transition,1.0,1
+Luminal B,Mitotic Spindle,1.0,2
+Luminal B,G2-M Checkpoint,1.0,3
+Luminal B,Apical Junction,1.0,4
+Luminal B,Apoptosis,1.0,5
+Luminal B,Notch Signaling,1.0,6
+Luminal B,TNF-alpha Signaling via NF-kB,1.0,7
+Luminal B,Estrogen Response Early,1.0,8
+Luminal B,E2F Targets,1.0,9
+Luminal B,KRAS Signaling Dn,0.98,10
+Normal-like,Complement,1.0,1
+Normal-like,E2F Targets,1.0,2
+Normal-like,Spermatogenesis,1.0,3
+Normal-like,Pperoxisome,1.0,4
+Normal-like,Estrogen Response Late,1.0,5
+Normal-like,Myc Targets V1,1.0,6
+Normal-like,Estrogen Response Early,1.0,7
+Normal-like,Glycolysis,0.99,8
+Normal-like,G2-M Checkpoint,0.99,9
+Normal-like,Fatty Acid Metabolism,0.99,10

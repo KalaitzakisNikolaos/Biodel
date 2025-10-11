@@ -1,0 +1,12 @@
+sample_id,subtype_pred,confidence
+1671,HER2-enriched,0.72402644
+484,HER2-enriched,0.7147349
+1642,HER2-enriched,0.70684993
+1100,HER2-enriched,0.7027525
+1214,HER2-enriched,0.69666934
+1608,Luminal B,0.5025157
+1858,Normal-like,0.9999944
+1850,Normal-like,0.9999846
+1839,Normal-like,0.99998057
+1882,Normal-like,0.999977
+1871,Normal-like,0.999974

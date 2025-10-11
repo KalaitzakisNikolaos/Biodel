@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>External Validation - BRCA PAM50</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 External Validation</h1>
+            <p class="subtitle">Cross-Cohort Generalization on GSE96058 & METABRIC</p>
+            <p><a href="index.html">← Back to Home</a></p>
+        </header>
+
+        <section>
+            <h2>Overview</h2>
+            <p>Both models were evaluated on two independent external cohorts to assess cross-platform and cross-study generalization. Since ground-truth PAM50 labels are not available for these cohorts, we report predicted subtype distributions and confidence metrics.</p>
+            
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h4>GSE96058</h4>
+                    <p><span class="badge">3,409 samples</span></p>
+                    <p style="margin-top: 10px;">GEO microarray expression</p>
+                </div>
+                <div class="metric-card">
+                    <h4>METABRIC</h4>
+                    <p><span class="badge">1,980 samples</span></p>
+                    <p style="margin-top: 10px;">cBioPortal Illumina microarray</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cohort-section">
+            <h2>GSE96058 Results</h2>
+            
+            <h3>Data Preparation</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>Source:</strong> GEO microarray expression matrix (GPL570 platform)</li>
+                <li><strong>Preprocessing:</strong> Gene symbols uppercased, duplicates averaged</li>
+                <li><strong>Feature alignment:</strong> Alias-based matching for Hallmark pathways (50/50 matched)</li>
+                <li><strong>Pathway methods:</strong> ssGSEA (ranked) and mean-z (normalized)</li>
+            </ul>
+
+            <h3>Predicted Subtype Distributions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model / Method</th>
+                        <th>Basal-like</th>
+                        <th>HER2-enriched</th>
+                        <th>Luminal A</th>
+                        <th>Luminal B</th>
+                        <th>Normal-like</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>EN (ssGSEA)</strong></td>
+                        <td>0</td>
+                        <td>30</td>
+                        <td>0</td>
+                        <td>1,462</td>
+                        <td>1,917</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CVAE (ssGSEA)</strong></td>
+                        <td>0</td>
+                        <td>123</td>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>3,285</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CVAE (mean-z)</strong></td>
+                        <td>1,868</td>
+                        <td>50</td>
+                        <td>695</td>
+                        <td>206</td>
+                        <td>590</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Observations</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>EN (ssGSEA):</strong> Dominance of Normal-like (56%) and Luminal B (43%) subtypes</li>
+                <li><strong>CVAE (ssGSEA):</strong> Highly skewed to Normal-like (96%), suggesting ssGSEA scaling sensitivity</li>
+                <li><strong>CVAE (mean-z):</strong> More balanced distribution, with Basal-like dominant (55%)</li>
+                <li><strong>Recommendation:</strong> Use mean-z features for CVAE external inference to avoid ssGSEA cross-platform artifacts</li>
+            </ul>
+
+            <h3>Artifacts</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>Interactive report:</strong> <a href="external/GSE96058/index.html">GSE96058/index.html</a></li>
+                <li><strong>Distribution CSV:</strong> <a href="../outputs/external_eval/GSE96058_distributions.csv">GSE96058_distributions.csv</a></li>
+                <li><strong>Predictions/probabilities:</strong> <code>data/external/GSE96058/{run_name}/predictions.csv</code></li>
+                <li><strong>Alignment diagnostics:</strong> <code>data/external/GSE96058/{run_name}/debug_alignment.json</code></li>
+            </ul>
+        </section>
+
+        <section class="cohort-section">
+            <h2>METABRIC Results</h2>
+            
+            <h3>Data Preparation</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>Source:</strong> cBioPortal METABRIC bundle (Illumina HT-12 v3 microarray)</li>
+                <li><strong>Conversion:</strong> <code>data_mrna_illumina_microarray.txt</code> (genes×samples) → <code>expr.csv</code> (samples×genes)</li>
+                <li><strong>Preprocessing:</strong> Gene symbols uppercased, duplicates averaged</li>
+                <li><strong>Feature alignment:</strong> Alias-based matching for Hallmark pathways (50/50 matched)</li>
+            </ul>
+
+            <h3>Predicted Subtype Distributions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model / Method</th>
+                        <th>Basal-like</th>
+                        <th>HER2-enriched</th>
+                        <th>Luminal A</th>
+                        <th>Luminal B</th>
+                        <th>Normal-like</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>EN (ssGSEA)</strong></td>
+                        <td>0</td>
+                        <td>1,067</td>
+                        <td>198</td>
+                        <td>425</td>
+                        <td>290</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EN (mean-z)</strong></td>
+                        <td>1,127</td>
+                        <td>98</td>
+                        <td>214</td>
+                        <td>24</td>
+                        <td>517</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CVAE (ssGSEA)</strong></td>
+                        <td>11</td>
+                        <td>304</td>
+                        <td>356</td>
+                        <td>851</td>
+                        <td>458</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CVAE (mean-z)</strong></td>
+                        <td>664</td>
+                        <td>36</td>
+                        <td>523</td>
+                        <td>171</td>
+                        <td>586</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Observations</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>EN (ssGSEA):</strong> Skewed toward HER2-enriched (54%)</li>
+                <li><strong>EN (mean-z):</strong> Basal-like dominant (57%)</li>
+                <li><strong>CVAE (ssGSEA):</strong> Luminal B enriched (43%)</li>
+                <li><strong>CVAE (mean-z):</strong> More balanced across Basal, Normal, and Luminal A (33%, 30%, 26%)</li>
+                <li><strong>Platform effects:</strong> ssGSEA shows stronger cohort/platform sensitivity than mean-z normalization</li>
+            </ul>
+
+            <h3>Artifacts</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>Interactive report:</strong> <a href="external/METABRIC/index.html">METABRIC/index.html</a></li>
+                <li><strong>Distribution CSV:</strong> <a href="../outputs/external_eval/METABRIC_distributions.csv">METABRIC_distributions.csv</a></li>
+                <li><strong>Predictions/probabilities:</strong> <code>data/external/METABRIC/{run_name}/predictions.csv</code></li>
+                <li><strong>Alignment diagnostics:</strong> <code>data/external/METABRIC/{run_name}/debug_alignment.json</code></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Key Insights</h2>
+            <div class="metric-card">
+                <h4>🔍 Feature Alignment</h4>
+                <p>Robust alias-based matching handled pathway name variants (e.g., TNF-alpha vs TNFA) across platforms. All 50 Hallmark pathways successfully aligned in both cohorts with healthy per-feature variance.</p>
+            </div>
+
+            <div class="metric-card">
+                <h4>📊 ssGSEA vs Mean-z</h4>
+                <p>ssGSEA shows cross-platform sensitivity (NES/ES scaling differences). Mean-z normalization produces more balanced, stable distributions. <strong>Recommendation:</strong> Use mean-z for CVAE external inference; EN with ssGSEA for interpretable baseline.</p>
+            </div>
+
+            <div class="metric-card">
+                <h4>🎯 Next Steps</h4>
+                <p>If ground-truth PAM50 labels become available: (1) compute macro F1 and balanced accuracy, (2) apply temperature scaling for probability calibration, (3) generate calibration curves and per-class metrics.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Interactive Reports</h2>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>GSE96058 Full Report</h4>
+                    <p><a href="external/GSE96058/index.html">Open Interactive Report →</a></p>
+                    <p style="color: #6b7280; font-size: 0.9em; margin-top: 10px;">
+                        Includes: Distribution panel, confidence KDEs, entropy histograms, top-5 most confident samples per subtype
+                    </p>
+                </div>
+                <div class="link-card">
+                    <h4>METABRIC Full Report</h4>
+                    <p><a href="external/METABRIC/index.html">Open Interactive Report →</a></p>
+                    <p style="color: #6b7280; font-size: 0.9em; margin-top: 10px;">
+                        Includes: Distribution panel, confidence KDEs, entropy histograms, top-5 most confident samples per subtype
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><a href="models.html">← Previous: Models</a> | <a href="index.html">Home</a></p>
+        </footer>
+    </div>
+</body>
+</html>

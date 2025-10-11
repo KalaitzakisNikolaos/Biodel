@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figures Gallery - BRCA PAM50</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 Figures Gallery</h1>
+            <p class="subtitle">Visualizations from External Validation</p>
+            <p><a href="index.html">← Back to Home</a></p>
+        </header>
+
+        <section>
+            <h2>METABRIC Cohort</h2>
+            <p><span class="badge">1,980 samples</span> Illumina microarray (cBioPortal)</p>
+
+            <h3>Distribution Panels</h3>
+            <div class="figure">
+                <img src="external/METABRIC/METABRIC_distributions_panel.png" alt="METABRIC distributions across all runs">
+                <p class="figure-caption">Predicted subtype distributions for EN (ssGSEA, mean-z) and CVAE (ssGSEA, mean-z)</p>
+            </div>
+
+            <h3>Confidence & Entropy</h3>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>EN (ssGSEA)</h4>
+                    <p><a href="external/METABRIC/METABRIC_en_ssgsea_confidence_kde.png" target="_blank">Confidence KDE</a></p>
+                    <p><a href="external/METABRIC/METABRIC_en_ssgsea_entropy_hist.png" target="_blank">Entropy Histogram</a></p>
+                </div>
+                <div class="link-card">
+                    <h4>EN (mean-z)</h4>
+                    <p><a href="external/METABRIC/METABRIC_en_meanz_confidence_kde.png" target="_blank">Confidence KDE</a></p>
+                    <p><a href="external/METABRIC/METABRIC_en_meanz_entropy_hist.png" target="_blank">Entropy Histogram</a></p>
+                </div>
+                <div class="link-card">
+                    <h4>CVAE (ssGSEA)</h4>
+                    <p><a href="external/METABRIC/METABRIC_cvae_ssgsea_confidence_kde.png" target="_blank">Confidence KDE</a></p>
+                    <p><a href="external/METABRIC/METABRIC_cvae_ssgsea_entropy_hist.png" target="_blank">Entropy Histogram</a></p>
+                </div>
+                <div class="link-card">
+                    <h4>CVAE (mean-z)</h4>
+                    <p><a href="external/METABRIC/METABRIC_cvae_meanz_confidence_kde.png" target="_blank">Confidence KDE</a></p>
+                    <p><a href="external/METABRIC/METABRIC_cvae_meanz_entropy_hist.png" target="_blank">Entropy Histogram</a></p>
+                </div>
+            </div>
+
+            <h3>Top-5 Most Confident Samples</h3>
+            <ul style="margin-left: 30px;">
+                <li><a href="external/METABRIC/METABRIC_en_ssgsea_top5.csv">EN (ssGSEA) Top-5</a></li>
+                <li><a href="external/METABRIC/METABRIC_en_meanz_top5.csv">EN (mean-z) Top-5</a></li>
+                <li><a href="external/METABRIC/METABRIC_cvae_ssgsea_top5.csv">CVAE (ssGSEA) Top-5</a></li>
+                <li><a href="external/METABRIC/METABRIC_cvae_meanz_top5.csv">CVAE (mean-z) Top-5</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>GSE96058 Cohort</h2>
+            <p><span class="badge">3,409 samples</span> GEO microarray (GPL570)</p>
+
+            <h3>Distribution Panels</h3>
+            <div class="figure">
+                <img src="external/GSE96058/GSE96058_distributions_panel.png" alt="GSE96058 distributions across all runs">
+                <p class="figure-caption">Predicted subtype distributions for EN (ssGSEA) and CVAE (ssGSEA, mean-z)</p>
+            </div>
+
+            <h3>Confidence & Entropy</h3>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>EN (ssGSEA)</h4>
+                    <p><a href="external/GSE96058/GSE96058_results_ssgsea_fixed3_debug_confidence_kde.png" target="_blank">Confidence KDE</a></p>
+                    <p><a href="external/GSE96058/GSE96058_results_ssgsea_fixed3_debug_entropy_hist.png" target="_blank">Entropy Histogram</a></p>
+                </div>
+                <div class="link-card">
+                    <h4>CVAE (ssGSEA)</h4>
+                    <p><a href="external/GSE96058/GSE96058_cvae_ssgsea_confidence_kde.png" target="_blank">Confidence KDE</a></p>
+                    <p><a href="external/GSE96058/GSE96058_cvae_ssgsea_entropy_hist.png" target="_blank">Entropy Histogram</a></p>
+                </div>
+                <div class="link-card">
+                    <h4>CVAE (mean-z)</h4>
+                    <p><a href="external/GSE96058/GSE96058_cvae_meanz_confidence_kde.png" target="_blank">Confidence KDE</a></p>
+                    <p><a href="external/GSE96058/GSE96058_cvae_meanz_entropy_hist.png" target="_blank">Entropy Histogram</a></p>
+                </div>
+            </div>
+
+            <h3>Top-5 Most Confident Samples</h3>
+            <ul style="margin-left: 30px;">
+                <li><a href="external/GSE96058/GSE96058_results_ssgsea_fixed3_debug_top5.csv">EN (ssGSEA) Top-5</a></li>
+                <li><a href="external/GSE96058/GSE96058_cvae_ssgsea_top5.csv">CVAE (ssGSEA) Top-5</a></li>
+                <li><a href="external/GSE96058/GSE96058_cvae_meanz_top5.csv">CVAE (mean-z) Top-5</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Complete Reports</h2>
+            <div class="link-grid">
+                <div class="link-card">
+                    <h4>METABRIC Interactive</h4>
+                    <p><a href="external/METABRIC/index.html">Open Full Report →</a></p>
+                    <p style="color: #6b7280; font-size: 0.9em; margin-top: 10px;">All figures, tables, and downloadable artifacts</p>
+                </div>
+                <div class="link-card">
+                    <h4>GSE96058 Interactive</h4>
+                    <p><a href="external/GSE96058/index.html">Open Full Report →</a></p>
+                    <p style="color: #6b7280; font-size: 0.9em; margin-top: 10px;">All figures, tables, and downloadable artifacts</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><a href="index.html">← Back to Home</a></p>
+        </footer>
+    </div>
+</body>
+</html>

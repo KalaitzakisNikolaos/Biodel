@@ -1,0 +1,101 @@
+class,gene,abs_weight,rank
+Basal-like,G2-M Checkpoint,2.5909308768556305,1
+Basal-like,E2F Targets,2.1098026748240337,2
+Basal-like,Apical Junction,1.6310030094497459,3
+Basal-like,Wnt-beta Catenin Signaling,1.440719175632691,4
+Basal-like,DNA Repair,1.403637143978785,5
+Basal-like,Spermatogenesis,1.3304525990844318,6
+Basal-like,Mitotic Spindle,1.2752708505844899,7
+Basal-like,mTORC1 Signaling,1.1706322294695086,8
+Basal-like,Myc Targets V2,1.0092061523235611,9
+Basal-like,TNF-alpha Signaling via NF-kB,0.8097441506976628,10
+Basal-like,Unfolded Protein Response,0.7789747709694402,11
+Basal-like,UV Response Up,0.7106212863125754,12
+Basal-like,Glycolysis,0.6764568180683145,13
+Basal-like,heme Metabolism,0.6512109400285595,14
+Basal-like,Estrogen Response Late,0.5829042268832425,15
+Basal-like,Hypoxia,0.5647619679476902,16
+Basal-like,p53 Pathway,0.556682728901166,17
+Basal-like,PI3K/AKT/mTOR  Signaling,0.5469419668415252,18
+Basal-like,Bile Acid Metabolism,0.49892781913615364,19
+Basal-like,Complement,0.4902511700775121,20
+HER2-enriched,heme Metabolism,1.8541181887670886,1
+HER2-enriched,IL-6/JAK/STAT3 Signaling,1.67334782772043,2
+HER2-enriched,E2F Targets,1.6710422331558261,3
+HER2-enriched,G2-M Checkpoint,1.6418885819089168,4
+HER2-enriched,Wnt-beta Catenin Signaling,1.2685705309071569,5
+HER2-enriched,Estrogen Response Late,1.1780693585997744,6
+HER2-enriched,Oxidative Phosphorylation,1.1105341401550983,7
+HER2-enriched,Apoptosis,1.0430367057537209,8
+HER2-enriched,PI3K/AKT/mTOR  Signaling,0.9898030222763634,9
+HER2-enriched,Fatty Acid Metabolism,0.9350676351124192,10
+HER2-enriched,Epithelial Mesenchymal Transition,0.9045660391720578,11
+HER2-enriched,Bile Acid Metabolism,0.8426861142903782,12
+HER2-enriched,Hedgehog Signaling,0.825457843146579,13
+HER2-enriched,UV Response Dn,0.7890682271258493,14
+HER2-enriched,Hypoxia,0.7793593998131436,15
+HER2-enriched,Myogenesis,0.7428561008240484,16
+HER2-enriched,Xenobiotic Metabolism,0.6820925052201472,17
+HER2-enriched,Estrogen Response Early,0.6729426703808395,18
+HER2-enriched,KRAS Signaling Dn,0.6473140850728918,19
+HER2-enriched,Inflammatory Response,0.6260066056214897,20
+Luminal A,E2F Targets,2.4836962365792985,1
+Luminal A,G2-M Checkpoint,2.190951586203844,2
+Luminal A,Estrogen Response Early,1.4156713387969042,3
+Luminal A,Bile Acid Metabolism,1.2958481362818266,4
+Luminal A,Estrogen Response Late,1.2817126889381978,5
+Luminal A,Epithelial Mesenchymal Transition,1.08409933294021,6
+Luminal A,KRAS Signaling Up,0.8611069750110154,7
+Luminal A,Cholesterol Homeostasis,0.819920734729769,8
+Luminal A,Androgen Response,0.8050240462179532,9
+Luminal A,Glycolysis,0.7849783806073038,10
+Luminal A,Apical Surface,0.7709875871274386,11
+Luminal A,Allograft Rejection,0.7413825053655702,12
+Luminal A,Oxidative Phosphorylation,0.6877108860614232,13
+Luminal A,Adipogenesis,0.636335724792577,14
+Luminal A,DNA Repair,0.6325358503251064,15
+Luminal A,heme Metabolism,0.6284577723541241,16
+Luminal A,Myc Targets V1,0.5351182333342216,17
+Luminal A,TNF-alpha Signaling via NF-kB,0.5049357772692854,18
+Luminal A,Coagulation,0.46415808142980325,19
+Luminal A,Complement,0.44007430562736816,20
+Luminal B,G2-M Checkpoint,2.0301096539653076,1
+Luminal B,E2F Targets,1.64668465428477,2
+Luminal B,Apical Junction,1.5710013907202482,3
+Luminal B,TNF-alpha Signaling via NF-kB,1.4822823398283576,4
+Luminal B,Estrogen Response Early,1.413297818172469,5
+Luminal B,Estrogen Response Late,1.1833107173062818,6
+Luminal B,mTORC1 Signaling,1.0417904923945769,7
+Luminal B,KRAS Signaling Dn,1.023323748651208,8
+Luminal B,Epithelial Mesenchymal Transition,0.8912637520026708,9
+Luminal B,heme Metabolism,0.8174468341807134,10
+Luminal B,Protein Secretion,0.7531671952585834,11
+Luminal B,Myc Targets V1,0.703093253550846,12
+Luminal B,Coagulation,0.6226992477596709,13
+Luminal B,Notch Signaling,0.6061284985926181,14
+Luminal B,Bile Acid Metabolism,0.5963833177862068,15
+Luminal B,Glycolysis,0.5500173279026782,16
+Luminal B,Mitotic Spindle,0.5494508110704575,17
+Luminal B,DNA Repair,0.5272557675614641,18
+Luminal B,Spermatogenesis,0.5140255590646688,19
+Luminal B,Cholesterol Homeostasis,0.5079716580245878,20
+Normal-like,Estrogen Response Early,2.6025996429053557,1
+Normal-like,Estrogen Response Late,1.8698582745279477,2
+Normal-like,Fatty Acid Metabolism,1.4001666692796242,3
+Normal-like,Glycolysis,1.396594023248599,4
+Normal-like,E2F Targets,1.2757720239627315,5
+Normal-like,Spermatogenesis,1.1602597030885522,6
+Normal-like,G2-M Checkpoint,1.1098842271852543,7
+Normal-like,Apoptosis,1.0601708432913994,8
+Normal-like,Notch Signaling,0.9672267397262118,9
+Normal-like,Complement,0.9292919222234131,10
+Normal-like,Cholesterol Homeostasis,0.8719105616957669,11
+Normal-like,Apical Surface,0.8077289978004621,12
+Normal-like,IL-6/JAK/STAT3 Signaling,0.8025491737127497,13
+Normal-like,Mitotic Spindle,0.757512088913453,14
+Normal-like,Pperoxisome,0.7437681698082945,15
+Normal-like,Androgen Response,0.7219271570677657,16
+Normal-like,Epithelial Mesenchymal Transition,0.6585512147068466,17
+Normal-like,Myc Targets V1,0.646036549273116,18
+Normal-like,Coagulation,0.633665999590417,19
+Normal-like,KRAS Signaling Up,0.5876522487830742,20

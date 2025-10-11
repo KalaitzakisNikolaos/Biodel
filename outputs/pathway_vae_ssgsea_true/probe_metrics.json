@@ -1,0 +1,51 @@
+{
+  "macro_f1": 0.20703560447989172,
+  "report": {
+    "Basal-like": {
+      "precision": 0.47058823529411764,
+      "recall": 0.0625,
+      "f1-score": 0.1103448275862069,
+      "support": 128.0
+    },
+    "HER2-enriched": {
+      "precision": 0.4,
+      "recall": 0.02127659574468085,
+      "f1-score": 0.04040404040404041,
+      "support": 94.0
+    },
+    "Luminal A": {
+      "precision": 0.3470715835140998,
+      "recall": 0.5594405594405595,
+      "f1-score": 0.428380187416332,
+      "support": 286.0
+    },
+    "Luminal B": {
+      "precision": 0.36160714285714285,
+      "recall": 0.5724381625441696,
+      "f1-score": 0.4432284541723666,
+      "support": 283.0
+    },
+    "Normal-like": {
+      "precision": 0.125,
+      "recall": 0.006756756756756757,
+      "f1-score": 0.01282051282051282,
+      "support": 148.0
+    },
+    "accuracy": 0.3546325878594249,
+    "macro avg": {
+      "precision": 0.34085339233307205,
+      "recall": 0.24448241489723332,
+      "f1-score": 0.20703560447989172,
+      "support": 939.0
+    },
+    "weighted avg": {
+      "precision": 0.33858635615681687,
+      "recall": 0.3546325878594249,
+      "f1-score": 0.2851650050674131,
+      "support": 939.0
+    }
+  },
+  "n_samples": 939,
+  "n_features": 50,
+  "latent_dim": 16
+}

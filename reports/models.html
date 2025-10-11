@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models & Metrics - BRCA PAM50</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Models & Metrics</h1>
+            <p class="subtitle">Performance Comparison on TCGA Test Set</p>
+            <p><a href="index.html">← Back to Home</a></p>
+        </header>
+
+        <section>
+            <h2>Elastic Net (Baseline)</h2>
+            
+            <h3>Model Configuration</h3>
+            <div class="metric-card">
+                <ul style="margin-left: 20px;">
+                    <li><strong>Features:</strong> 50 MSigDB Hallmark pathways (ssGSEA enrichment scores)</li>
+                    <li><strong>Algorithm:</strong> Elastic Net logistic regression</li>
+                    <li><strong>Solver:</strong> SAGA</li>
+                    <li><strong>Class weights:</strong> Balanced (inverse frequency)</li>
+                    <li><strong>Regularization:</strong> Auto-selected via cross-validation</li>
+                </ul>
+            </div>
+
+            <h3>Test Set Performance</h3>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h4>Macro F1</h4>
+                    <div class="metric-value">0.884</div>
+                </div>
+                <div class="metric-card">
+                    <h4>AUROC (OvR)</h4>
+                    <div class="metric-value">0.985</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Balanced Accuracy</h4>
+                    <div class="metric-value">0.898</div>
+                </div>
+            </div>
+
+            <h3>Artifacts</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>Model:</strong> <code>outputs/elastic_net_pathways_ssgsea_en_broad/model.pkl</code></li>
+                <li><strong>Coefficients:</strong> <code>outputs/elastic_net_pathways_ssgsea_en_broad/coefficients.csv</code></li>
+                <li><strong>Test predictions:</strong> <code>outputs/elastic_net_pathways_ssgsea_en_broad/test_predictions.csv</code></li>
+                <li><strong>Classification report:</strong> Per-class precision/recall/F1 in output folder</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conditional VAE (CVAE)</h2>
+            
+            <h3>Model Architecture</h3>
+            <div class="metric-card">
+                <ul style="margin-left: 20px;">
+                    <li><strong>Encoder:</strong> Pathway features → latent embeddings (z)</li>
+                    <li><strong>Latent dimension:</strong> 16</li>
+                    <li><strong>Decoder:</strong> Reconstruct pathway features from z</li>
+                    <li><strong>Classifier head:</strong> z → PAM50 subtype probabilities</li>
+                    <li><strong>Loss:</strong> Reconstruction + KL divergence + classification</li>
+                </ul>
+            </div>
+
+            <h3>Hyperparameter Sweeps</h3>
+            <p>Best model selected from grid search over:</p>
+            <ul style="margin-left: 30px;">
+                <li><strong>Beta (KL weight):</strong> 0.1, 0.2, 0.5, 1.0</li>
+                <li><strong>Class weight:</strong> 0.5, 1.0, 2.0</li>
+                <li><strong>Early stopping:</strong> Validation loss patience=10 epochs</li>
+            </ul>
+            <p><span class="badge success">Selected: beta=0.2, class_weight=1.0</span></p>
+
+            <h3>Test Set Performance</h3>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h4>Macro F1</h4>
+                    <div class="metric-value">0.829</div>
+                </div>
+                <div class="metric-card">
+                    <h4>AUROC (OvR)</h4>
+                    <div class="metric-value">0.975</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Balanced Accuracy</h4>
+                    <div class="metric-value">0.813</div>
+                </div>
+            </div>
+
+            <h3>Calibration</h3>
+            <p>Optional temperature scaling available for probability calibration.</p>
+            <ul style="margin-left: 30px;">
+                <li><strong>Calibration outputs:</strong> <code>outputs/cvae_sweeps/b0.2_cw1.0/calibration/</code></li>
+                <li><strong>Use case:</strong> Improve confidence estimates on validation or external sets</li>
+            </ul>
+
+            <h3>Artifacts</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>Best checkpoint:</strong> <code>outputs/cvae_sweeps/b0.2_cw1.0/best.pt</code></li>
+                <li><strong>Metrics:</strong> <code>outputs/cvae_sweeps/b0.2_cw1.0/metrics.json</code></li>
+                <li><strong>Training logs:</strong> Loss curves and validation metrics in output folder</li>
+                <li><strong>Embeddings:</strong> Latent space (z) saved for UMAP visualization</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Model Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Elastic Net</th>
+                        <th>CVAE</th>
+                        <th>Winner</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Macro F1</strong></td>
+                        <td>0.884</td>
+                        <td>0.829</td>
+                        <td><span class="badge success">Elastic Net</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>AUROC (OvR)</strong></td>
+                        <td>0.985</td>
+                        <td>0.975</td>
+                        <td><span class="badge success">Elastic Net</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Balanced Accuracy</strong></td>
+                        <td>0.898</td>
+                        <td>0.813</td>
+                        <td><span class="badge success">Elastic Net</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interpretability</strong></td>
+                        <td>High (coefficients)</td>
+                        <td>Medium (latent)</td>
+                        <td><span class="badge success">Elastic Net</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Latent Representations</strong></td>
+                        <td>N/A</td>
+                        <td>Yes (z embeddings)</td>
+                        <td><span class="badge">CVAE</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Key Takeaways</h3>
+            <ul style="margin-left: 30px;">
+                <li><strong>Elastic Net wins on test metrics:</strong> Higher F1, AUROC, and balanced accuracy</li>
+                <li><strong>CVAE provides latent space:</strong> Useful for UMAP visualization and downstream analysis</li>
+                <li><strong>Both models are pathway-based:</strong> Use same Hallmark features for interpretability</li>
+                <li><strong>External validation:</strong> Critical for assessing cross-cohort generalization (see next page)</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p><a href="overview.html">← Previous: Overview</a> | <a href="index.html">Home</a> | <a href="external_validation.html">Next: External Validation →</a></p>
+        </footer>
+    </div>
+</body>
+</html>

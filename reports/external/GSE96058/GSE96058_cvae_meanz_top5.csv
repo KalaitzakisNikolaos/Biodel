@@ -1,0 +1,26 @@
+sample_id,subtype_pred,confidence
+5,Basal-like,1.0
+7,Basal-like,1.0
+16,Basal-like,1.0
+18,Basal-like,1.0
+51,Basal-like,1.0
+787,HER2-enriched,0.8998865
+21,HER2-enriched,0.8554126
+1474,HER2-enriched,0.8485769
+1110,HER2-enriched,0.8211298
+1920,HER2-enriched,0.79665977
+46,Luminal A,1.0
+66,Luminal A,1.0
+170,Luminal A,1.0
+352,Luminal A,1.0
+702,Luminal A,1.0
+1934,Luminal B,0.9999907
+1224,Luminal B,0.9999398
+325,Luminal B,0.9999106
+163,Luminal B,0.99990857
+1025,Luminal B,0.9998988
+6,Normal-like,1.0
+28,Normal-like,1.0
+48,Normal-like,1.0
+80,Normal-like,1.0
+96,Normal-like,1.0
