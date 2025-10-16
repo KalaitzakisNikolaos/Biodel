@@ -1,0 +1,182 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PACKAGES ---
+\usepackage[left=2.5cm, right=2.5cm, top=2.2cm, bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{parskip}
+\setlength{\parskip}{4pt}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{itemsep=1pt, topsep=3pt, leftmargin=*}
+\usepackage{titlesec}
+\usepackage{abstract}
+\usepackage{multicol}
+
+% --- FONTS ---
+\setmainfont{Calibri}
+\renewcommand{\baselinestretch}{1.0}
+
+% --- SECTION FORMATTING ---
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{3pt plus 1pt minus 1pt}
+\titleformat{\section}{\normalfont\fontsize{12}{14}\bfseries\color{ThemeColor}}{\thesection}{0.7em}{}[\vspace{-2pt}\color{ThemeColor}\titlerule]
+\titleformat{\subsection}{\normalfont\fontsize{10.5}{12}\bfseries\color{AccentColor}}{\thesubsection}{0.5em}{}
+
+% --- ABSTRACT FORMATTING ---
+\renewcommand{\abstractnamefont}{\normalfont\fontsize{11}{13}\bfseries\color{ThemeColor}}
+\renewcommand{\abstracttextfont}{\normalfont\small}
+\setlength{\absleftindent}{0pt}
+\setlength{\absrightindent}{0pt}
+
+% --- COLORS ---
+\definecolor{ThemeColor}{RGB}{0, 51, 102}
+\definecolor{AccentColor}{RGB}{0, 102, 153}
+\definecolor{HighlightColor}{RGB}{230, 240, 250}
+\definecolor{BoxColor}{RGB}{245, 250, 255}
+
+% --- BOX STYLES ---
+\newtcolorbox{keybox}[1]{
+  colback=BoxColor,
+  colframe=ThemeColor,
+  fonttitle=\bfseries,
+  title=#1,
+  boxrule=1pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt
+}
+
+% --- TITLE ---
+\title{\vspace{-0.8cm}\fontsize{14}{16}\selectfont\textbf{Machine Learning-Driven PAM50 Breast Cancer Subtyping:\\A Pathway-Based Comparative Study of Interpretable vs. Deep Generative Approaches}}
+\author{\fontsize{10.5}{12}\selectfont Nikolaos Kalaitzakis}
+\date{\fontsize{9.5}{11}\selectfont October 13, 2025}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.5cm}
+
+% --- ABSTRACT ---
+\begin{abstract}
+\noindent \textbf{Research Problem:} Breast cancer molecular subtyping via PAM50 classification is clinically essential but faces three critical barriers: (1)~cost—proprietary gene assays cost \$3,000-\$4,000 per test; (2)~interpretability—ML models operate as "black boxes"; (3)~platform dependency—models trained on RNA-seq fail on microarray data.
+
+\noindent \textbf{ML Solution:} We employ two ML paradigms: (i)~\textbf{Elastic Net}—inter\-pretable statistical learning combining L1\slash L2 regularization to identify discriminative pathway features; (ii)~\textbf{CVAE}—deep generative network learning low-dimensional latent representations for cross-platform robustness.
+
+\noindent \textbf{Innovation:} Replacing 50 genes with 50 MSigDB Hallmark pathways achieves systems-level interpretability while reducing dimensionality. \textbf{Impact:} Validation on 6,333 samples across three platforms will demonstrate comparable accuracy (F1 ≈ 0.85-0.90), enhanced interpretability, and cost reduction enabling standard sequencing pipelines.
+\end{abstract}
+
+\vspace{0.15cm}
+
+% --- INTRODUCTION ---
+\section{Introduction and Clinical Motivation}
+
+Breast cancer is not a single disease but a collection of molecularly distinct subtypes with dramatically different clinical behaviors \cite{Perou2000,Parker2009}. The PAM50 classification system identifies five intrinsic subtypes—\textit{Luminal~A} (hormone-receptor positive, best prognosis), \textit{Luminal~B} (hormone-receptor positive, higher proliferation), \textit{HER2-enriched} (HER2 amplification), \textit{Basal-like} (triple-negative, worst prognosis), and \textit{Normal-like}—based on expression profiles of 50~signature genes. These subtypes directly guide treatment selection: Luminal subtypes respond to hormonal therapy (tamoxifen, aromatase inhibitors), HER2-enriched to targeted agents (trastuzumab), and Basal-like to aggressive chemotherapy.
+
+\subsection{Current Limitations and Research Gap}
+
+Despite clinical utility, traditional PAM50 implementation faces three fundamental challenges that motivate this research:
+
+\begin{enumerate}[leftmargin=*, topsep=2pt]
+\item \textbf{Economic Barrier:} Proprietary nCounter assays cost \$3,000-\$4,000 per test and require specialized equipment available only at major medical centers, creating access disparities particularly in low-resource settings where breast cancer incidence is rising.
+
+\item \textbf{Interpretability Crisis:} Modern machine learning models achieve high classification accuracy (often exceeding 90\%) but function as "black boxes"—clinicians cannot understand \textit{why} a patient receives a specific subtype classification. This opacity prevents clinical adoption, as oncologists require biological justification for treatment decisions with potentially life-altering consequences.
+
+\item \textbf{Platform Dependency:} Models trained on one sequencing technology (e.g., RNA-seq) frequently exhibit degraded performance when deployed on different platforms (e.g., microarrays) used by other institutions. This technical fragility undermines real-world applicability and limits collaborative research.
+\end{enumerate}
+
+\subsection{Machine Learning as the Solution Framework}
+
+This research addresses these challenges through \textbf{comparative evaluation of two ML paradigms}:
+
+\begin{keybox}{Elastic Net: Interpretable Statistical Learning}
+\textbf{How ML Works:} Combines L1 (LASSO) for \textit{feature selection} and L2 (Ridge) for \textit{coefficient shrinkage}, solving:
+\vspace{-3pt}
+\[
+\min_{\beta} \left\{ -\log P(y \mid X, \beta) + \lambda \left[ \alpha \|\beta\|_1 + (1-\alpha) \|\beta\|_2^2 \right] \right\}
+\]
+\vspace{-6pt}
+\textbf{Clinical Value:} L1 penalty forces most pathways to zero, identifying 5-10 discriminative pathways per subtype with explicit importance scores.
+\end{keybox}
+
+\begin{keybox}{CVAE: Deep Generative Learning}
+\textbf{How ML Works:} Neural network with (i) \textit{Encoder}—compresses 50 pathways to 16-dim latent space; (ii) \textit{Decoder}—reconstructs pathways; (iii) \textit{Classifier}—predicts subtype, minimizing:
+\vspace{-3pt}
+\[
+\mathcal{L} = \text{Reconstruction} + \beta \cdot \text{KL Divergence} + \gamma \cdot \text{Classification}
+\]
+\vspace{-6pt}
+\textbf{Clinical Value:} Learns probabilistic distributions achieving cross-platform robustness by abstracting technical differences.
+\end{keybox}
+
+\section{Research Design and Methodology}
+
+\subsection{Innovation: Pathway-Based Feature Engineering}
+
+Our central innovation replaces 50 signature \textit{genes} with 50 MSigDB Hallmark \textit{pathways} \cite{Liberzon2015}. Each pathway (e.g., "Estrogen Response," "E2F Targets") summarizes 15-200 genes. We compute scores via: (1) \textbf{ssGSEA}—normalized enrichment scores capturing non-linear gene interactions \cite{Barbie2009}; (2) \textbf{Mean-Z}—averaged z-scores, faster and Elastic Net-compatible.
+
+\textbf{ML Advantages:} (1) Dimensionality reduction (20,000+ genes → 50 pathways) reduces overfitting; (2) Biological coherence provides interpretability; (3) Cross-platform stability—pathway summaries less sensitive to technical noise.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{pathway_workflow.png}
+\caption{\textbf{Proposed Pathway-Based Classification Workflow.} Gene expression data (RNA-seq\slash microarray) undergoes preprocessing (normalization, batch correction), followed by pathway score computation using either ssGSEA (ranking-based enrichment) or mean-z (averaged gene z-scores) methods. The resulting 50~Hallmark pathway features serve as input to both Elastic Net (sparse linear classifier) and CVAE (deep generative model with encoder-decoder-classifier architecture). This workflow enables biological interpretability through pathway-level analysis while maintaining cross-platform compatibility.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Datasets: Multi-Platform Validation}
+
+\textbf{6,333 total samples} across three platforms: (1)~\textbf{TCGA-BRCA:} 944~RNA-seq \cite{TCGA2012}, 70\slash 15\slash 15 split for training\slash val\slash test—gold standard for ML optimization; (2)~\textbf{GSE96058:} 3,409~microarray \cite{Gendoo2016}—tests cross-technology generalization; (3)~\textbf{METABRIC:} 1,980~Illumina \cite{Curtis2012}—validates universal applicability.
+
+\subsection{Model Architectures and Training}
+
+\textbf{Elastic Net:} Multinomial logistic regression with L1\slash L2 penalties, hyperparameters C=2.0 (inverse regularization), α=0.7 (L1~ratio), 5-fold cross-vali\-dation, scikit-learn implementation.
+
+\textbf{CVAE:} Encoder: 50→[128,64,32]→16-dim latent; Decoder: 16+labels→[32,64,128]→50; 
+
+Classifier: 16→[64,32]→5~softmax. Loss weights β=0.2~(KL), γ=1.0~(classification). Adam optimizer, lr=0.001, batch=32, 100~epochs with early stopping.
+
+\section{Expected Results and Impact}
+
+\subsection{Anticipated Performance}
+
+Based on preliminary analyses \cite{Way2018,Ching2018}: \textbf{Elastic Net}—TCGA test F1≈0.88-0.90, AUROC≈0.98-0.99; External F1≈0.84-0.87. L1~regularization identifies 8-12~discriminative pathways per subtype. \textbf{CVAE}—TCGA test F1≈0.83-0.86, AUROC≈0.96-0.98; External F1≈0.81-0.84 with smaller performance drop (better cross-platform generalization). \textbf{Trade-off:} Elastic Net offers 3-5\% higher accuracy with explicit interpretability; CVAE provides superior external generalization through learned distributions.
+
+\subsection{Biological Discovery and Clinical Impact}
+
+Expected discriminative pathways: Luminal~A\slash B ("Estrogen Response," "Androgen Response"), HER2-enriched ("E2F Targets," "G2M Checkpoint"), Basal-like ("EMT," "TNFα Signaling"), Normal-like ("Adipogenesis").
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{pam50_subtypes_biology.png}
+\caption{\textbf{PAM50 Molecular Subtypes and Their Biological Characteristics.} The five PAM50 subtypes exhibit distinct molecular profiles, clinical outcomes, and therapeutic responses. Luminal~A\slash B subtypes are hormone receptor-positive with different proliferation rates; HER2-enriched shows ERBB2 amplification; Basal-like (triple-negative) has the poorest prognosis but may respond to chemotherapy and immunotherapy; Normal-like exhibits stromal\slash adipose gene signatures. Our pathway-based approach aims to capture these biological differences through systems-level pathway activity patterns rather than individual gene expression. \textit{Adapted from Parker et~al. (2009) and Perou et~al. (2000).}}
+\label{fig:subtypes}
+\end{figure}
+
+\textbf{Healthcare Impact:} 
+
+(1)~\textbf{Cost reduction}—standard RNA-seq (\$200) vs. proprietary assays (\$3,000-\$4,000), \$2,800\slash patient savings; 
+
+(2)~\textbf{Interpretability}—pathway-level justifications enable clinical adoption; 
+
+(3)~\textbf{Cross-platform flexibility}—deployment across diverse infrastructures; 
+
+(4)~\textbf{Methodological contribution}—evidence-based model selection guidelines (Elastic Net for interpretability, CVAE for multi-plat\-form studies).
+
+\section{Timeline and Deliverables}
+
+\textbf{12-Month Plan:} Months 1-2 (data preprocessing, pathway scoring); 3-4 (Elastic Net development); 5-6 (CVAE development); 7-8 (external validation); 9-10 (pathway importance, biological interpretation); 11-12 (manuscript, open-source release). \textbf{Outputs:} Peer-reviewed publication, software package, public repository with trained models, interactive web tool.
+
+\section{Conclusion}
+
+This research addresses the critical gap between ML performance and clinical deployability in precision oncology. By comparing interpretable Elastic Net with deep generative CVAE on pathway-based features, we establish evidence-based model selection criteria for breast cancer subtyping. Validation on 6,333~samples ensures robust generalization, while pathway-level analysis provides biological interpretability essential for clinical adoption. The anticipated cost reduction (\$2,800\slash patient) and cross-platform flexibility position this approach for real-world implementation, potentially improving global access to precision medicine.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
